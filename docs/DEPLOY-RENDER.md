@@ -8,6 +8,7 @@ $15 a month in total, billed per day, so deleting it stops the cost).
 What the test server does differently from a real one (`DEMO_MODE=1`):
 
 - a yellow **"Test environment – do not enter real student details"** banner on every page;
+- a **💬 Feedback** button on every page; comments are collected under *Admin ▾ → Tester feedback*;
 - hidden from search engines (robots.txt, `noindex`);
 - fills itself with fake students and startups on the first start;
 - staff log in with a username and the password you choose (`DEMO_PASSWORD`), not with Microsoft;
@@ -52,7 +53,10 @@ To change the password: Render → `buss-test` → *Environment* → edit `DEMO_
   python manage.py seed_demo --reset
   ```
   This removes all students, startups and logs (including anything testers typed) and creates new
-  fake data. Logins stay.
+  fake data. Logins and tester feedback stay.
+- **Tester feedback**: *Admin ▾ → Tester feedback* in the app (with a badge for new items, and a
+  notification for admins). Mark items as handled, filter by type, and use **Download Excel** to
+  share or plan the changes.
 - **Emails** the app would have sent: Render → `buss-test` → **Logs**.
 - **Coach photos** uploaded on the test server disappear on the next deploy (no disk attached).
   That is fine for testing.

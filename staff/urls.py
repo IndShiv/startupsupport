@@ -1,5 +1,7 @@
 from django.urls import path
 
+from feedback import views as feedback
+
 from . import views, views_activity as activity, views_auth, views_dashboard, views_export, views_import, views_privacy, views_team, views_pipeline as pipeline, views_records as records
 
 app_name = "staff"
@@ -7,6 +9,8 @@ app_name = "staff"
 urlpatterns = [
     path("", views.home, name="home"),
     path("dashboard/", views_dashboard.dashboard_view, name="dashboard"),
+    path("feedback/", feedback.overview, name="feedback"),
+    path("feedback/<int:pk>/status/", feedback.set_status, name="feedback_status"),
     path("login/", views_auth.StaffLoginView.as_view(), name="login"),
     path("logout/", views_auth.staff_logout, name="logout"),
     path("intake/", views.intake_queue, name="intake_queue"),

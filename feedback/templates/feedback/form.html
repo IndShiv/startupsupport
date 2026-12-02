@@ -1,0 +1,24 @@
+{% extends "base_public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Feedback" %} · {% translate "BUas Startup Support" %}{% endblock %}
+{% block feedback_widget %}{% endblock %}
+{% block content %}
+<div class="card feedback-page">
+{% if sent %}
+  <h1>{% translate "Thank you!" %}</h1>
+  <p>{% translate "Your feedback has been saved." %}</p>
+  <p><a href="{% url 'feedback:submit' %}?page={{ back|urlencode }}">{% translate "Add more feedback" %}</a>{% if back %} · <a href="{{ back }}">{% translate "Back to the page you were on" %}</a>{% endif %}</p>
+{% else %}
+  <h1>{% translate "Feedback on the BUSS app" %}</h1>
+  <p class="help">{% translate "Tell us what works, what doesn't and what is missing. Your comment is saved together with the page you were on." %}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if form.errors and not error %}<p class="error" role="alert">{% translate "Please fill in your feedback." %}</p>{% endif %}
+  <form method="post" action="{% url 'feedback:submit' %}">
+    {% csrf_token %}
+    {% include "feedback/_fields.html" with prefix="fbp" kind=form.kind.value|default:"problem" message=form.message.value|default:"" name=form.name.value|default:"" %}
+    <input type="hidden" name="page" value="{{ back }}">
+    <div class="form-actions"><button type="submit" class="btn btn-primary">{% translate "Send feedback" %}</button></div>
+  </form>
+{% endif %}
+</div>
+{% endblock %}

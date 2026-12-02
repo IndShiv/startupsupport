@@ -46,6 +46,15 @@ Step-by-step instructions: [docs/DEPLOY-RENDER.md](docs/DEPLOY-RENDER.md); a gui
 [docs/TESTING-GUIDE.md](docs/TESTING-GUIDE.md). Reset the demo data with
 `python manage.py seed_demo --reset`.
 
+**Tester feedback.** With `FEEDBACK_ENABLED` (on by default when `DEMO_MODE` is on), every page,
+including the student form, has a **Feedback** button. It opens a small form (type, comment, and a
+name for testers who are not logged in) and saves the comment with the page it was written on,
+without leaving the page, so a half-filled form is not lost. Admins get an in-app notification and
+see everything under *Admin ▾ → Tester feedback*: filter by status and type, mark items handled,
+and download the list as Excel. Feedback is kept when the demo data is reset, and removed by
+`retention_check` after the retention period. It is protected by a honeypot field and a rate limit
+(30 per hour per address); no third-party service is involved.
+
 ## Running with Docker
 
 ```bash
@@ -76,6 +85,7 @@ and never overwrites admin edits).
 | `LOCAL_LOGIN_ENABLED` | Username/password sign-in (development) | on with `DJANGO_DEBUG=1`, else off |
 | `SITE_URL` | Public address, used for links and the logo in emails | `http://localhost:8000` (on Render: its address) |
 | `DEMO_MODE` | `1` on a test environment: banner on every page, hidden from search engines, fake data on first start | `0` |
+| `FEEDBACK_ENABLED` | "Feedback" button on every page for testers | same as `DEMO_MODE` |
 | `DEMO_PASSWORD` | Password of the demo logins created by `seed_demo`; required on a server | `buss-dev-2026` locally |
 | `EMAIL_PROVIDER` | `console`, `smtp` or `graph` | `console` |
 | `DEFAULT_FROM_EMAIL`, `EMAIL_REPLY_TO` | Sender and reply-to address | `startupsupport@buas.nl` |

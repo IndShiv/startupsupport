@@ -36,10 +36,17 @@ data is reset before each test round.
 
 ## Feedback
 
-For each finding, note **what you did, what you expected and what happened**, plus a screenshot
-if possible, and send it to Shival. Most useful:
+Use the **💬 Feedback** button at the bottom right of every page, including the student form.
+Your comment is saved straight away together with the page you are on, so you don't need to note
+where you were, and nothing is lost if you close the browser. Send as many as you like.
+
+Choose a type (something doesn't work, unclear or confusing, an idea or something missing, works
+well) and describe **what you did, what you expected and what happened**. Most useful:
 
 1. anything that blocks your normal way of working;
 2. things that are confusing or take too many clicks;
 3. missing fields or wrong wording;
 4. nice-to-haves.
+
+Screenshots can't be attached in the app; if one helps, send it to Shival separately and mention
+it in your comment.

@@ -1,0 +1,31 @@
+{% load i18n static %}{% if feedback_enabled %}
+<a class="feedback-button" href="{% url 'feedback:submit' %}?page={{ request.path|urlencode }}" data-feedback-open aria-haspopup="dialog">
+  <span aria-hidden="true">💬</span> {% translate "Feedback" %}
+</a>
+<dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title"
+        data-error-network="{% translate 'Your feedback could not be sent. Check your connection and try again.' %}"
+        data-error-generic="{% translate 'Please fill in your feedback.' %}">
+  <form method="post" action="{% url 'feedback:submit' %}" id="feedback-form">
+    {% csrf_token %}
+    <h2 id="feedback-title">{% translate "Feedback on this page" %}</h2>
+    <p class="help">{% translate "Your comment is saved together with the page you are on, so you can send as many as you like while you test." %}</p>
+    {% include "feedback/_fields.html" with prefix="fb" kind="problem" %}
+    <input type="hidden" name="page" value="{{ request.path }}">
+    <input type="hidden" name="title" value="">
+    <p class="feedback-status" id="fb-status" role="alert"></p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" data-feedback-close>{% translate "Cancel" %}</button>
+      <button type="submit" class="btn btn-primary">{% translate "Send feedback" %}</button>
+    </div>
+  </form>
+  <div class="feedback-thanks" id="fb-thanks" hidden tabindex="-1">
+    <h2>{% translate "Thank you!" %}</h2>
+    <p>{% translate "Your feedback has been saved." %}</p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" data-feedback-more>{% translate "Add more feedback" %}</button>
+      <button type="button" class="btn btn-primary" data-feedback-close>{% translate "Close" %}</button>
+    </div>
+  </div>
+</dialog>
+<script src="{% static 'js/feedback.js' %}" defer></script>
+{% endif %}

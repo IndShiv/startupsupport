@@ -3,7 +3,8 @@
     docker compose exec -T web python manage.py retention_check
 
 * tells admins (in-app) how many student records are past the retention period;
-* removes old in-app notifications (> 1 year) and email-log entries older than the retention period;
+* removes old in-app notifications (> 1 year), and email-log entries and tester feedback older than
+  the retention period;
 * removes uploads that were never imported (> 1 day).
 
 It never anonymises on its own: an admin decides on the Privacy page.
@@ -17,6 +18,7 @@ from django.utils import timezone
 
 from crm import privacy
 from crm.models import ImportBatch, Notification, OutgoingEmail
+from feedback.models import Feedback
 
 
 class Command(BaseCommand):
@@ -37,6 +39,7 @@ class Command(BaseCommand):
                 Notification.objects.create(user=admin, message=message, url=url)
         notifications = Notification.objects.filter(created_at__lt=now - timedelta(days=365)).delete()[0]
         emails = OutgoingEmail.objects.filter(created_at__lt=privacy.retention_cutoff(now)).delete()[0]
+        feedback = Feedback.objects.filter(created_at__lt=privacy.retention_cutoff(now)).delete()[0]
         uploads = ImportBatch.objects.filter(status=ImportBatch.Status.UPLOADED, created_at__lt=now - timedelta(days=1)).delete()[0]
         self.stdout.write(f"Due for anonymisation: {len(due)}; removed {notifications} old notifications, "
-                          f"{emails} old email-log entries, {uploads} stale uploads.")
+                          f"{emails} old email-log entries, {feedback} old feedback items, {uploads} stale uploads.")

@@ -173,3 +173,22 @@ textarea { resize: vertical; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Tester feedback: floating button and pop-up (only when FEEDBACK_ENABLED) */
+body:has(.feedback-button) { padding-bottom: 4.5rem; }
+.feedback-button { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: inline-flex; gap: .4rem; align-items: center; background: var(--brand-navy); color: #fff; padding: .65rem 1.1rem; border-radius: 999px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.feedback-button:hover { background: var(--brand-navy-hover); }
+.feedback-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.feedback-dialog { width: min(36rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); color: var(--text); }
+.feedback-dialog::backdrop { background: rgba(15, 23, 42, .5); }
+.feedback-dialog h2 { margin: 0 0 .4rem; color: var(--brand-navy); font-size: 1.3rem; }
+.feedback-dialog .field { margin-bottom: 1rem; }
+.feedback-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .4rem; }
+.feedback-dialog .form-actions, .feedback-page .form-actions { display: flex; gap: 1rem; align-items: center; }
+.feedback-status { color: var(--error); font-weight: 600; margin: 0 0 .75rem; }
+.feedback-status:empty { display: none; }
+@media (max-width: 32rem) {
+  .feedback-button { right: .75rem; bottom: .75rem; padding: .55rem .9rem; }
+  .feedback-dialog { padding: 1rem; }
+}
+@media print { .feedback-button, .demo-banner { display: none; } }

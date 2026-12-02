@@ -23,6 +23,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("oidc/", include("mozilla_django_oidc.urls")),
     path("staff/", include("staff.urls")),
+    path("", include("feedback.urls")),
     path("", include("public.urls")),
     path("", RedirectView.as_view(pattern_name="public:register", permanent=False)),
     # Media holds only coach photos (public on the form anyway), so Django serves it directly.

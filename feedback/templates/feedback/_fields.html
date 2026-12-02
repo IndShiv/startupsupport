@@ -1,0 +1,24 @@
+{% load i18n %}{% comment %}The feedback form fields, shared by the pop-up and the stand-alone page. Expects `prefix`; `feedback_kinds` comes from the context processor.{% endcomment %}
+<fieldset class="field">
+  <legend>{% translate "What kind of feedback?" %}</legend>
+  <div class="feedback-kinds">
+  {% for value, label in feedback_kinds %}
+    <label class="option" for="{{ prefix }}-kind-{{ value }}"><input type="radio" name="kind" value="{{ value }}" id="{{ prefix }}-kind-{{ value }}" {% if value == kind %}checked{% endif %}> {{ label }}</label>
+  {% endfor %}
+  </div>
+</fieldset>
+<div class="field">
+  <label for="{{ prefix }}-message">{% translate "Your feedback" %}</label>
+  <p class="help" id="{{ prefix }}-message-help">{% translate "What did you do, what did you expect, and what happened? Please no real student details." %}</p>
+  <textarea name="message" id="{{ prefix }}-message" rows="5" maxlength="2000" required aria-describedby="{{ prefix }}-message-help">{{ message }}</textarea>
+</div>
+{% if not user.is_authenticated %}
+<div class="field">
+  <label for="{{ prefix }}-name">{% translate "Your name (optional)" %}</label>
+  <input type="text" name="name" id="{{ prefix }}-name" maxlength="100" autocomplete="name" value="{{ name }}">
+</div>
+{% endif %}
+<div class="hp" aria-hidden="true">
+  <label for="{{ prefix }}-website">{% translate "Leave this field empty" %}</label>
+  <input type="text" name="website" id="{{ prefix }}-website" tabindex="-1" autocomplete="off">
+</div>

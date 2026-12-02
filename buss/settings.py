@@ -39,6 +39,8 @@ if RENDER_EXTERNAL_HOSTNAME:
 
 # Test environment: a banner on every page, hidden from search engines, demo data allowed.
 DEMO_MODE = env_bool("DEMO_MODE", False)
+# "Feedback" button on every page for testers. On by default on a test environment.
+FEEDBACK_ENABLED = env_bool("FEEDBACK_ENABLED", DEMO_MODE)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -53,6 +55,7 @@ INSTALLED_APPS = [
     "crm",
     "public",
     "staff",
+    "feedback",
 ]
 
 MIDDLEWARE = [

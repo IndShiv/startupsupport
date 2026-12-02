@@ -44,6 +44,7 @@
       <p><a href="{% url 'public:privacy' %}">{% translate "Privacy statement" %}</a> · Breda University of Applied Sciences</p>
     </div>
   </footer>
+  {% block feedback_widget %}{% include "feedback/_widget.html" %}{% endblock %}
   <script>document.body.classList.replace("no-js", "js");</script>
   {% block scripts %}{% endblock %}
 </body>

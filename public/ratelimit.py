@@ -1,4 +1,4 @@
-"""Simple per-IP rate limiting for the public form.
+"""Simple per-IP rate limiting for the public forms (registration, feedback).
 
 The IP address is only used as a hashed cache key for one hour; it is never stored
 with the registration.
@@ -20,17 +20,17 @@ def client_ip(request):
     return request.META.get("REMOTE_ADDR", "")
 
 
-def _key(request):
+def _key(request, scope):
     digest = hashlib.sha256((settings.SECRET_KEY + client_ip(request)).encode()).hexdigest()[:32]
-    return f"register-rate:{digest}"
+    return f"{scope}-rate:{digest}"
 
 
-def is_limited(request, limit):
-    return cache.get(_key(request), 0) >= limit
+def is_limited(request, limit, scope="register"):
+    return cache.get(_key(request, scope), 0) >= limit
 
 
-def record_hit(request):
-    key = _key(request)
+def record_hit(request, scope="register"):
+    key = _key(request, scope)
     if cache.add(key, 1, WINDOW_SECONDS):
         return
     try:

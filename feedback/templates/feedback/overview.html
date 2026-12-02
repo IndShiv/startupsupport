@@ -1,0 +1,64 @@
+{% extends "staff/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Tester feedback" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% translate "Tester feedback" %}</h1>
+  <p class="help">{% translate "Testers leave feedback with the “Feedback” button at the bottom right of every page, including the student form. Each comment is saved with the page it was written on. Mark items as handled once you have dealt with them, and download the list as Excel to share or plan." %}</p>
+</div>
+
+{% with k=kind|default:"" %}
+<nav aria-label="{% translate 'Status' %}" class="tabs">
+  <a href="?status=new{% if k %}&amp;kind={{ k }}{% endif %}" {% if status == "new" %}aria-current="page"{% endif %}>{% translate "New" %}<span class="count">{{ counts.new }}</span></a>
+  <a href="?status=handled{% if k %}&amp;kind={{ k }}{% endif %}" {% if status == "handled" %}aria-current="page"{% endif %}>{% translate "Handled" %}<span class="count">{{ counts.handled }}</span></a>
+  <a href="?status=all{% if k %}&amp;kind={{ k }}{% endif %}" {% if status == "all" %}aria-current="page"{% endif %}>{% translate "All" %}<span class="count">{{ counts.all }}</span></a>
+</nav>
+{% endwith %}
+<form method="get" class="filters filter-row">
+  <input type="hidden" name="status" value="{{ status }}">
+  <div class="field">
+    <label for="kind">{% translate "Type" %}</label>
+    <select name="kind" id="kind">
+      <option value="">{% translate "All types" %}</option>
+      {% for value, label in kinds %}<option value="{{ value }}" {% if value == kind %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-secondary btn-small">{% translate "Filter" %}</button>
+  <a class="btn btn-secondary btn-small" href="?{% if query %}{{ query }}&amp;{% endif %}format=xlsx">{% translate "Download Excel" %}</a>
+</form>
+
+{% if items %}
+<div class="table-wrap">
+<table class="queue feedback-table">
+  <caption class="sr-only">{% translate "Tester feedback" %}</caption>
+  <thead><tr>
+    <th scope="col">{% translate "Sent" %}</th><th scope="col">{% translate "From" %}</th><th scope="col">{% translate "Page" %}</th>
+    <th scope="col">{% translate "Feedback" %}</th><th scope="col"><span class="sr-only">{% translate "Status" %}</span></th>
+  </tr></thead>
+  <tbody>
+  {% for f in items %}
+    <tr>
+      <td>{{ f.created_at|date:"j M H:i" }}</td>
+      <td>{{ f.author }}</td>
+      <td><a href="{{ f.page_path }}">{{ f.page_title|default:f.page_path }}</a>{% if f.page_title %}<span class="sub">{{ f.page_path }}</span>{% endif %}</td>
+      <td><span class="tag tag-{{ f.kind }}">{{ f.get_kind_display }}</span><div class="feedback-message">{{ f.message|linebreaksbr }}</div></td>
+      <td>
+        <form method="post" action="{% url 'staff:feedback_status' f.pk %}">
+          {% csrf_token %}<input type="hidden" name="back" value="{{ query }}">
+          {% if f.status == "new" %}
+            <button type="submit" name="status" value="handled" class="btn btn-secondary btn-small">{% translate "Mark handled" %}</button>
+          {% else %}
+            <span class="sub">{% translate "Handled" %}</span>
+            <button type="submit" name="status" value="new" class="link-button">{% translate "Reopen" %}</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <p class="card sub">{% if status == "new" %}{% translate "No new feedback." %}{% else %}{% translate "No feedback here yet." %}{% endif %}</p>
+{% endif %}
+{% endblock %}
