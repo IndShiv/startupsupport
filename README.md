@@ -43,8 +43,10 @@ are created with their names and academies only, and admins can add photos and b
 
 [`render.yaml`](render.yaml) sets up a test environment with fake data on Render (Frankfurt).
 Step-by-step instructions: [docs/DEPLOY-RENDER.md](docs/DEPLOY-RENDER.md); a guide for testers:
-[docs/TESTING-GUIDE.md](docs/TESTING-GUIDE.md). Reset the demo data with
-`python manage.py seed_demo --reset`.
+[docs/TESTING-GUIDE.md](docs/TESTING-GUIDE.md); an invitation to send:
+[docs/INVITE.md](docs/INVITE.md). Demo logins are the coaches' first names, `admin`, `shival` and
+`tester1`–`tester5`. Reset the demo data in the app (*Admin ▾ → Reset demo data*, test environment
+only) or with `python manage.py seed_demo --reset`.
 
 **Tester feedback.** With `FEEDBACK_ENABLED` (on by default when `DEMO_MODE` is on), every page,
 including the student form, has a **Feedback** button. It opens a small form (type, comment, and a

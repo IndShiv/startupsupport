@@ -1,0 +1,30 @@
+{% extends "staff/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Reset demo data" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Reset demo data" %}</h1>
+<div class="card" style="max-width: 44rem">
+  <p>{% translate "Use this before a new test round. It replaces everything testers typed with fresh fake data." %}</p>
+  <h2>{% translate "Removed" %}</h2>
+  <ul>
+    <li>{% translate "All students, startups and registrations, including those testers added" %}</li>
+    <li>{% translate "Activity notes, follow-ups, notifications, sent-email log, exports and audit log" %}</li>
+  </ul>
+  <h2>{% translate "Kept" %}</h2>
+  <ul>
+    <li>{% translate "All logins and passwords (nobody is logged out)" %}</li>
+    <li>{% translate "Tester feedback" %}</li>
+    <li>{% translate "Configuration: form texts, email templates, coaches, closure days" %}</li>
+  </ul>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <p><label><input type="checkbox" name="confirm" value="1"> {% translate "Yes, replace all test data" %}</label></p>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">{% translate "Reset demo data" %}</button>
+      <a href="{% url 'staff:dashboard' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+  <p class="sub">{% translate "This takes a few seconds." %}</p>
+</div>
+{% endblock %}

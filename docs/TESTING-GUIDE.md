@@ -3,7 +3,8 @@
 Thanks for helping test! This is a **test version** with fake students and startups. Please don't
 enter real student details; make up names and use addresses like `test.student@buas.nl`.
 
-You'll get from Shival: the link, your login (your first name in lower case) and the password.
+You'll get from Shival: the link, your login (coaches: your first name in lower case; others:
+`tester1` to `tester5`) and the password.
 
 - **Student form:** `<link>/register/`
 - **Staff app:** `<link>/staff/`

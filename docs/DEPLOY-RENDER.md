@@ -32,28 +32,28 @@ with your password.
 
 ## 2. Logins for testers
 
-| Login | Role |
-|---|---|
-| `shival` | coach + admin |
-| `admin` | admin (not a coach) |
-| a coach's first name in lower case: `roeland`, … | coach |
+| Login | Role | For |
+|---|---|---|
+| `shival` | coach + admin | you |
+| `admin` | admin (not a coach) | a colleague who should test the admin pages |
+| `ben`, `erik`, `gerben`, `hans`, `joyce`, `marc`, `patrice`, `remco`, `roeland`, `tijs` | coach | each coach, so they see their own caseload |
+| `tester1` … `tester5` | coach, no caseload | colleagues who are not coaches |
 
-All use the password from step 2. Give each colleague their own coach login, so they see their own
-caseload, and send the password separately from the link (e.g. Teams chat vs. email).
+Everyone uses the password from step 1. The student form (`/register/`) needs no login.
 
-To change the password: Render → `buss-test` → *Environment* → edit `DEMO_PASSWORD` → save; then
-*Shell* → `python manage.py seed_demo --reset` (this also resets the data, see below).
+Then send the invitation in [INVITE.md](INVITE.md): fill in the link, and send the password
+separately (e.g. the invitation by email, the password in Teams).
+
+To change the password: Render → `buss-test` → *Environment* → edit `DEMO_PASSWORD` → save. When
+the service has restarted, open *Shell* and run `python manage.py seed_demo --reset`.
 
 ## 3. Day-to-day
 
 - **Updates**: every change pushed to the branch is deployed automatically (a few minutes; the
   site is briefly slower during the switch).
-- **Start fresh** before a test session: Render → `buss-test` → **Shell** →
-  ```bash
-  python manage.py seed_demo --reset
-  ```
-  This removes all students, startups and logs (including anything testers typed) and creates new
-  fake data. Logins and tester feedback stay.
+- **Start fresh** before a test round: in the app, *Admin ▾ → Reset demo data*. This replaces
+  all students, startups and logs (including anything testers typed) with new fake data. Logins,
+  passwords, tester feedback and configuration stay, and nobody is logged out.
 - **Tester feedback**: *Admin ▾ → Tester feedback* in the app (with a badge for new items, and a
   notification for admins). Mark items as handled, filter by type, and use **Download Excel** to
   share or plan the changes.

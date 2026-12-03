@@ -35,6 +35,7 @@ from crm.workdays import add_working_days
 from siteconfig.models import AppSettings, Domain, PipelineStage, PrivacyStatement, StudyYear
 
 DEV_PASSWORD = "buss-dev-2026"
+TESTER_LOGINS = 5
 
 IDEAS = {
     "Leisure & Events": [
@@ -142,6 +143,8 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--force", action="store_true", help="Run even when DEBUG and DEMO_MODE are off.")
         parser.add_argument("--reset", action="store_true", help="Remove all students, startups and logs first.")
+        parser.add_argument("--keep-passwords", action="store_true",
+                            help="Leave passwords of existing logins alone (so nobody is logged out).")
         parser.add_argument("--seed", type=int, default=2026)
 
     def handle(self, *args, **options):
@@ -150,6 +153,7 @@ class Command(BaseCommand):
         self.password = os.environ.get("DEMO_PASSWORD", "") or (DEV_PASSWORD if settings.DEBUG else "")
         if not self.password:
             raise CommandError("Set DEMO_PASSWORD: the development password is public and must not be used on a server.")
+        self.keep_passwords = options["keep_passwords"]
         if options["reset"]:
             self._reset()
         if Student.objects.exists():
@@ -164,7 +168,7 @@ class Command(BaseCommand):
             self._create_records()
         self.stdout.write(self.style.SUCCESS(
             f"Demo data created: {Student.objects.count()} students, {Startup.objects.count()} startups, "
-            f"{Registration.objects.count()} registrations. Logins: admin / coach first names"
+            f"{Registration.objects.count()} registrations. Logins: admin, coach first names, tester1-{TESTER_LOGINS}"
             + (f", password '{DEV_PASSWORD}'." if self.password == DEV_PASSWORD else ", password from DEMO_PASSWORD.")
         ))
 
@@ -180,9 +184,10 @@ class Command(BaseCommand):
     # -- users ------------------------------------------------------------
     def _user(self, username, **fields):
         """Create the login, or reset its password when it already exists (e.g. after --reset)."""
-        user, _created = User.objects.update_or_create(username=username, defaults={"is_active": True, **fields})
-        user.set_password(self.password)
-        user.save()
+        user, created = User.objects.update_or_create(username=username, defaults={"is_active": True, **fields})
+        if created or not self.keep_passwords:
+            user.set_password(self.password)
+            user.save()
         return user
 
     def _create_users(self):
@@ -198,6 +203,10 @@ class Command(BaseCommand):
             coach.user = user
             coach.email = user.email
             coach.save()
+        # Extra logins for testers who are not coaches: coach role, no caseload of their own.
+        for n in range(1, TESTER_LOGINS + 1):
+            self._user(f"tester{n}", email=f"tester{n}@example.org", is_staff=True,
+                       first_name="Tester", last_name=str(n)).groups.add(coach_group)
         # Shival also administers the app.
         Coach.objects.get(first_name="Shival").user.groups.add(admin_group)
 
